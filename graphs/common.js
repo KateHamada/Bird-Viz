@@ -18,7 +18,7 @@ const ERAS = [
   { label: 'Prehistoric / Pre-1500', window: '130,000 years ago – 1500 CE', statuses: ['EP', 'EPU'], color: '#8c6d31' },
   { label: 'Historical', window: 'Post-1500 CE', statuses: ['EX', 'EH'], color: '#7b3294' },
   { label: 'Edge of Extinction', window: 'Modern (captive / unconfirmed)', statuses: ['EW', 'CR'], color: '#d6604d' },
-  { label: 'Present Day', window: 'Current (extant)', statuses: [], color: '#2166ac' }
+  { label: 'Overall', window: '130,000 years ago - Present', statuses: [], color: '#2166ac' }
 ];
 const ERA_OF_STATUS = {};
 ERAS.forEach((era, i) => era.statuses.forEach(s => (ERA_OF_STATUS[s] = i)));
