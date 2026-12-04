@@ -8,7 +8,12 @@ title: Avotrex Bird Locations
 
 # Avotrex Bird Locations
 
-Each circle marks a recorded latitude and longitude; circles with multiple species are larger, and dot size scales with body mass. Click a circle to see the species at that location. Click an item in the legend to hide or show it (double-click to show only that item). Use the dropdown to change what the circles are colored by, and the slider below the map to step through the eras.
+- Each circle marks a location for 1+ species, circles with multiple species are larger, and dot size scales with body mass. 
+- Click a circle to see the species at that location. 
+  - Click a species from the smaller circles to see the sidebar
+  - You can also click on a species in the sidebar to see the dot within the smaller dots. 
+- Use the dropdown to change what the circles are colored by, and the slider below the map to step through the eras.
+- There is a timeline below the map that you can either scroll or click on the era that you want to see.
 
 <style>
   .map-layout {
