@@ -8,12 +8,7 @@ title: Avotrex Bird Locations
 
 # Avotrex Bird Locations
 
-- Each circle marks a location for 1+ species, circles with multiple species are larger, and dot size scales with body mass. 
-- Click a circle to see the species at that location. 
-  - Click a species from the smaller circles to see the sidebar
-  - You can also click on a species in the sidebar to see the dot within the smaller dots. 
-- Use the dropdown to change what the circles are colored by, and the slider below the map to step through the eras.
-- There is a timeline below the map that you can either scroll or click on the era that you want to see.
+Each circle marks a recorded latitude and longitude; circles with multiple species are larger, and dot size scales with body mass. Click a circle to see the species at that location. Click an item in the legend to hide or show it (double-click to show only that item). Use the dropdown to change what the circles are colored by, and the slider below the map to step through the eras.
 
 <style>
   .map-layout {
@@ -61,15 +56,17 @@ title: Avotrex Bird Locations
       background: rgba(255, 255, 255, 0.95);
     }
   }
-  .wrapper { max-width: 1400px; padding-left: 60px; padding-right: 50px; }
 </style>
 
 <label for="map-color">Color map by:</label>
 <select id="map-color">
   <option value="flight">Flight ability</option>
+  <option value="status">Status</option>
   <option value="era" selected>Era lost</option>
   <option value="endemicity">Island vs. continental</option>
 </select>
+
+<div id="map-summary" aria-live="polite" style="margin:8px 0;"></div>
 
 <div class="map-layout">
   <div id="map-details" aria-live="polite">Click a circle to see the species at this location.</div>
