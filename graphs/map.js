@@ -415,6 +415,43 @@ function buildSpokeTraces(species, size, hubSize) {
   return traces;
 }
 
+// ---------- island vs. continental summary above the map ----------
+// Counts the species in the eras the slider is showing (not the legend, so it doesn't jump around).
+function showEndemicitySummary(visible) {
+  const box = document.getElementById('map-summary');
+  if (!box) return;
+  box.textContent = '';
+  // only show it when the map is colored by island vs. continental
+  box.style.display = mapState.colorBy === 'endemicity' ? '' : 'none';
+  if (mapState.colorBy !== 'endemicity') return;
+  if (!visible.length) {
+    box.textContent = 'No species in the selected eras.';
+    return;
+  }
+  const kinds = ['insular', 'continental'];
+  const counts = Object.fromEntries(kinds.map(k => [k, visible.filter(d => d.island_endemicity === k).length]));
+
+  // a thin two-color bar, then the numbers
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;height:10px;margin:4px 0;border-radius:5px;overflow:hidden;background:#ddd;';
+  const text = document.createElement('div');
+  text.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.95rem;';
+  kinds.forEach(k => {
+    const pct = (100 * counts[k]) / visible.length;
+    const seg = document.createElement('div');
+    seg.style.cssText = `width:${pct}%;background:${ENDEM_COLORS[k]};`;
+    bar.appendChild(seg);
+    const label = document.createElement('span');
+    const dot = document.createElement('span');
+    dot.style.cssText = `display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:6px;background:${ENDEM_COLORS[k]};`;
+    const strong = document.createElement('strong');
+    strong.textContent = `${pct.toFixed(1)}%`;
+    label.append(dot, `${k[0].toUpperCase()}${k.slice(1)}: `, strong, ` (${counts[k]} of ${visible.length} species)`);
+    text.appendChild(label);
+  });
+  box.append(text, bar);
+}
+
 // ---------- legend and click handling (attached once) ----------
 function redrawMap() {
   drawMap(mapState.all, mapState.visible);
@@ -686,6 +723,7 @@ function drawMap(all, visible) {
     attachMapHandlers(box);
     renderMapLibreMarkers(box, locationGroups);
   });
+  showEndemicitySummary(visible);
   showDetails();
 }
 
