@@ -43,10 +43,25 @@ function speciesItem(row, selected) {
   return li;
 }
 
-function rankNode(rank, name, countText) {
+function groupRows(rows, key) {
+  const groups = new Map();
+  rows.forEach(row => {
+    if (!groups.has(row[key])) groups.set(row[key], []);
+    groups.get(row[key]).push(row);
+  });
+  return groups;
+}
+
+function taxonNode(rank, name, countText, rows, selected, buildChildren) {
   const li = mk('li');
-  li.append(mk('span', 'sp-rank', rank), mk('strong', null, name));
-  if (countText) li.appendChild(mk('span', 'sp-count', countText));
+  const details = mk('details');
+  details.open = rows.some(row => row.species === selected);
+  const summary = mk('summary');
+  summary.append(mk('span', 'sp-rank', rank), mk('strong', null, name), mk('span', 'sp-count', countText));
+  const children = mk('ul');
+  buildChildren(children);
+  details.append(summary, children);
+  li.appendChild(details);
   return li;
 }
 
@@ -54,46 +69,44 @@ function renderTree(key) {
   const box = byId('species-tree');
   if (!box) return;
   injectStyle('spt-style', SPT_CSS);
-  const t = sp.byKey.get(key);
   box.textContent = '';
 
-  const genera = sp.byFamily.get(t.family);
-  const familySize = [...genera.values()].reduce((n, rows) => n + rows.length, 0);
-
-  const genusList = mk('ul');
-  [...genera.keys()].sort().forEach(g => {
-    const rows = genera.get(g);
-    const li = mk('li');
-    if (g === t.genus) {
-      li.append(mk('span', 'sp-rank', 'genus'), mk('strong', null, g), mk('span', 'sp-count', `${rows.length} species`));
-      const ul = mk('ul');
-      rows.forEach(r => ul.appendChild(speciesItem(r, r.species === key)));
-      li.appendChild(ul);
-    } else {
-      const d = mk('details');
-      const s = mk('summary');
-      s.append(mk('span', 'sp-rank', 'genus'), mk('strong', null, g), mk('span', 'sp-count', `${rows.length} species`));
-      const ul = mk('ul');
-      rows.forEach(r => ul.appendChild(speciesItem(r, false)));
-      d.append(s, ul);
-      li.appendChild(d);
-    }
-    genusList.appendChild(li);
-  });
-
-  const family = rankNode('family', t.family, `${familySize} species, ${genera.size} genera`);
-  family.appendChild(genusList);
-  const order = rankNode('order', t.order, `${sp.orderCount.get(t.order)} species`);
-  order.appendChild(mk('ul')).appendChild(family);
-  const superorder = rankNode('superorder', t.superorder, `${sp.superCount.get(t.superorder)} species`);
-  superorder.appendChild(mk('ul')).appendChild(order);
-
   const root = mk('ul', 'sp-tree');
-  root.appendChild(superorder);
+  [...groupRows(sp.tax, 'superorder').entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .forEach(([superorder, superRows]) => {
+      const orders = groupRows(superRows, 'order');
+      root.appendChild(taxonNode(
+        'superorder', superorder, `${superRows.length} species, ${orders.size} orders`,
+        superRows, key, superChildren => {
+          [...orders.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([order, orderRows]) => {
+            const families = groupRows(orderRows, 'family');
+            superChildren.appendChild(taxonNode(
+              'order', order, `${orderRows.length} species, ${families.size} families`,
+              orderRows, key, orderChildren => {
+                [...families.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([family, familyRows]) => {
+                  const genera = groupRows(familyRows, 'genus');
+                  orderChildren.appendChild(taxonNode(
+                    'family', family, `${familyRows.length} species, ${genera.size} genera`,
+                    familyRows, key, familyChildren => {
+                      [...genera.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([genus, genusRows]) => {
+                        familyChildren.appendChild(taxonNode(
+                          'genus', genus, `${genusRows.length} species`,
+                          genusRows, key, genusChildren => {
+                            genusRows.forEach(row =>
+                              genusChildren.appendChild(speciesItem(row, row.species === key)));
+                          }));
+                      });
+                    }));
+                });
+              }));
+          });
+        }));
+    });
 
   const h = mk('h3', null, 'Taxonomic tree');
   const note = mk('p', 'sp-note',
-    'Taxonomic hierarchy from the taxonomy file, not an evolutionary tree. Other genera in the family are collapsed; click one to open it.');
+    'Taxonomic hierarchy from the taxonomy file, not an evolutionary tree. Branches outside the selected species are collapsed; click to explore.');
 
   const legend = mk('div', 'sp-legend');
   ERAS.forEach((era, i) => {
