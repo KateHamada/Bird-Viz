@@ -44,6 +44,22 @@ Each circle marks a recorded latitude and longitude; circles with multiple speci
     padding: 10px 12px;
   }
   #map-details .species-card p { font-size: 0.9rem; margin: 4px 0; }
+  #map-details .species-card .species-quality {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 8px;
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  #map-details .species-card .species-quality-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  #map-details .species-card .species-quality a { white-space: nowrap; }
   @media (max-width: 640px) {
     .map-layout { display: block; }
     #map-details {
@@ -76,5 +92,7 @@ Each circle marks a recorded latitude and longitude; circles with multiple speci
 <div id="era-controls"></div>
 
 <script src="https://cdn.plot.ly/plotly-3.5.1.min.js"></script>
+<script>window.AVOTREX_QUALITY_URL = "{{ '/species_quality.html' | relative_url }}";</script>
+<script>window.AVOTREX_TREE_URL = "{{ '/species_tree.html' | relative_url }}";</script>
 <script src="{{ '/graphs/common.js' | relative_url }}"></script>
 <script src="{{ '/graphs/map.js' | relative_url }}"></script>

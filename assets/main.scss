@@ -2,6 +2,10 @@
 ---
 @import "minima";
 
+#species-search {
+  display: none;
+}
+
 .wrapper {
   max-width: 1400px;   /* wider content area (the default is about 740px) */
   padding-left: 16px;  /* smaller side padding */

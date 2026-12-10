@@ -21,13 +21,25 @@ const SP_BASE_CSS = `
 .sp-status { margin: 4px 0 8px; }
 .sp-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0 24px; font-size: .9rem; }
 .sp-facts dt { opacity: .7; } .sp-facts dd { margin: 0; }
+.sp-header-layout { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.sp-header-main { min-width: 0; flex: 1; }
+.sp-quality-summary { box-sizing: border-box; min-width: 180px; margin: 8px 0 24px; padding: 10px 14px; border: 1px solid rgba(128,128,128,.4); border-radius: 8px; }
+.sp-quality-summary-label { margin: 0; font-size: .8rem; opacity: .7; }
+.sp-quality-summary b { display: block; font-size: 1.7rem; line-height: 1.1; }
+.sp-quality-summary p { margin: 0; font-size: .85rem; }
+.sp-quality-summary a { display: inline-block; margin-top: 8px; font-size: .85rem; }
 .sp-panel { margin: 0 0 28px; }
 .sp-panel h3 { font-size: 1.05rem; margin: 0 0 6px; }
 .sp-note { font-size: .8rem; opacity: .75; margin: 4px 0 10px; }
 .sp-dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: 6px; }
 .sp-code { font-family: monospace; font-size: .72rem; padding: 0 5px; margin-left: 6px; border-radius: 4px; background: rgba(128,128,128,.18); }
 .sp-common { opacity: .7; font-size: .85rem; margin-left: 6px; }
-@media (max-width: 600px) { .sp-facts { grid-template-columns: 1fr; } .sp-facts dt { margin-top: 6px; } }
+@media (max-width: 600px) {
+  .sp-facts { grid-template-columns: 1fr; }
+  .sp-facts dt { margin-top: 6px; }
+  .sp-header-layout { display: block; }
+  .sp-quality-summary { width: fit-content; margin-top: 0; }
+}
 `;
 
 // ---------- small helpers ----------
@@ -41,6 +53,13 @@ const byId = id => document.getElementById(id);
 const prettyName = key => key.replace(/_/g, ' ');
 const norm = s => s.toLowerCase().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 const fmt = v => (Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100));
+const DIRECT_QUALITY_SOURCES = new Set(['Literature', 'Measured_skin']);
+
+function directQualityCount(tr) {
+  return (DIRECT_QUALITY_SOURCES.has(tr.flight_imputation_type) ? 1 : 0) +
+    (DIRECT_QUALITY_SOURCES.has(tr.skin_imputation_type) ? 8 : 0) +
+    (DIRECT_QUALITY_SOURCES.has(tr.body_imputation_type) ? 1 : 0);
+}
 
 function injectStyle(id, css) {
   if (document.getElementById(id)) return;
@@ -98,7 +117,6 @@ function renderHeader(key) {
 
   const h = mk('h2', 'sp-title', prettyName(key));
   if (t.common_name) h.append(' ', mk('small', null, t.common_name));
-  box.appendChild(h);
 
   // status line, plus a note when the two files disagree about the status
   const status = mk('span');
@@ -118,11 +136,13 @@ function renderHeader(key) {
   if (compact) {
     const p = mk('p', 'sp-status');
     p.appendChild(status);
-    box.appendChild(p);
+    box.append(h, p);
     if (note) box.appendChild(mk('p', 'sp-note', note));
     return;
   }
 
+  const main = mk('div', 'sp-header-main');
+  main.appendChild(h);
   const dl = mk('dl', 'sp-facts');
   const add = (label, valueNode) => {
     dl.appendChild(mk('dt', null, label));
@@ -138,7 +158,22 @@ function renderHeader(key) {
     add('Where', document.createTextNode(
       `${tr.island_endemicity}, ${prettyName(tr.archipelago)} (${prettyName(tr.region)})`));
   }
-  box.appendChild(dl);
+  main.appendChild(dl);
+
+  const layout = mk('div', 'sp-header-layout');
+  layout.appendChild(main);
+  if (tr) {
+    const summary = mk('aside', 'sp-quality-summary');
+    summary.append(
+      mk('p', 'sp-quality-summary-label', 'Data quality'),
+      mk('b', null, `${directQualityCount(tr)}/10`),
+      mk('p', null, 'values direct'));
+    const link = mk('a', null, 'View data quality →');
+    link.href = `${box.dataset.qualityUrl || 'species_quality.html'}?species=${encodeURIComponent(key)}`;
+    summary.appendChild(link);
+    layout.appendChild(summary);
+  }
+  box.appendChild(layout);
 }
 
 // ---------- order > family > species dropdowns ----------

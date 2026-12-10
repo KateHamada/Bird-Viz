@@ -12,7 +12,6 @@ const SOURCE_TEXT = {
   Estimated_from_GenusMedian: 'Estimated from the genus median',
   Estimated_from_FamilyMedian: 'Estimated from the family median'
 };
-const DIRECT_CODES = ['Literature', 'Measured_skin'];
 
 // [column, label, unit]; all of these share one source column (skin_imputation_type)
 const SKIN_FIELDS = [
@@ -80,9 +79,9 @@ function renderQuality(key) {
   }
 
   const groups = qualityGroups(tr);
-  const isDirect = g => DIRECT_CODES.includes(g.code);
+  const isDirect = g => DIRECT_QUALITY_SOURCES.has(g.code);
   const total = groups.reduce((n, g) => n + g.values.length, 0);
-  const direct = groups.filter(isDirect).reduce((n, g) => n + g.values.length, 0);
+  const direct = directQualityCount(tr);
 
   // 1. the headline: how many of this species' values are direct
   const score = mk('div', 'sp-score');
