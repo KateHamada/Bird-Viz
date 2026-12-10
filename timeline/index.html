@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawaiian honeycreepers: a timeline of loss</title>
+<link rel="stylesheet" href="./assets/timeline.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Story and controls">
+    <header>
+      <p class="kicker">ICS 484 · Bird-Viz · Hawaiʻi</p>
+      <h1 id="title">Hawaiian honeycreepers: a timeline of loss</h1>
+      <p class="subtitle">Honeycreepers emerged from a common ancestor millions of years ago and radiated into over 60 lineages. Today, only 17 remain. From their emergence, to the introduction of the mosquito, to their decline, this is their story.</p>
+    </header>
+
+    <section class="card time" aria-label="Time-lapse">
+      <div class="readout"><span class="when" id="when">Today</span><span class="count"><b id="count">17</b>lineages alive</span></div>
+      <svg id="ltt" viewBox="0 0 300 88" role="slider" aria-label="Time: drag to scrub through the time-lapse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" tabindex="0"></svg>
+      <div class="tl-buttons"><button class="btn" id="play" type="button">▶ Play</button><button class="btn" id="replay" type="button">↺ Replay</button></div>
+      <p class="msnote" id="msnote"></p>
+    </section>
+
+    <nav class="story" id="story" aria-label="Story steps"></nav>
+    <p class="caption" id="caption" role="status" aria-live="polite"></p>
+
+    <details class="card legend" id="legend-box" open><summary>How to read it</summary><div id="legend"></div></details>
+
+    <footer class="side-foot">
+      <label for="palette">Palette</label><select class="palette-pick" id="palette"></select>
+      <button class="btn" id="table-toggle" type="button" aria-pressed="false">Data table: hidden</button>
+    </footer>
+  </aside>
+
+  <main id="stage">
+    <svg id="chart" role="img" aria-label="Timeline of Hawaiian honeycreeper lineages, from 7.2 million years ago to today. Ribbon width is the number of birds."></svg>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button class="btn" id="zin" type="button" aria-label="Zoom in">+</button>
+      <button class="btn" id="zout" type="button" aria-label="Zoom out">−</button>
+      <button class="btn" id="zfit" type="button">Fit</button>
+    </div>
+  </main>
+</div>
+
+<div id="tooltip" role="status" aria-live="polite"></div>
+
+<section id="dq" hidden>
+  <h2>Per-species table</h2>
+  <p class="note">Click a column header to sort; click it again to reverse.</p>
+  <div id="dq-table"></div>
+</section>
+
+<script src="./data.js"></script>
+<script src="./assets/palettes.js"></script>
+<script src="./assets/photos.js"></script>
+<script>
+  // ?model=mine runs this chart on YOUR model (honeycreeper/site/assets/hc_model.js) instead of the copy in assets/
+  (function () {
+    var mine = /[?&]model=mine\b/.test(location.search);
+    if (mine) document.title += ' (your model)';
+    document.write('<script src="' + (mine ? '../honeycreeper/site/assets/hc_model.js' : './assets/hc_model.js') + '"><\/script>');
+  })();
+</script>
+<script src="./assets/sankey_render.js"></script>
+<script src="./assets/story.js"></script>
+</body>
+</html>

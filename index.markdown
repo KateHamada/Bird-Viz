@@ -78,3 +78,4 @@ Each circle marks a recorded latitude and longitude; circles with multiple speci
 <script src="https://cdn.plot.ly/plotly-3.5.1.min.js"></script>
 <script src="{{ '/graphs/common.js' | relative_url }}"></script>
 <script src="{{ '/graphs/map.js' | relative_url }}"></script>
+<script src="{{ '/graphs/honeycreeper_link.js' | relative_url }}"></script>
