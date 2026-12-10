@@ -36,6 +36,7 @@ const locKey = d => `${d.lat},${d.long}`;
 const speciesName = d => d.species.replace(/_/g, ' ');
 const CLICK_HINT = '<b>Click to see more information</b>'; // the second line of every hover label
 const mean = list => list.reduce((a, b) => a + b, 0) / list.length;
+const DIRECT_QUALITY_SOURCES = new Set(['Literature', 'Measured_skin']);
 
 // ---------- helper: sample a color from FLIGHT_SCALE (0..1) ----------
 function sampleFlightColor(val) {
@@ -327,6 +328,20 @@ function showDetails() {
       line.textContent = text;
       item.appendChild(line);
     });
+    const directCount =
+      (DIRECT_QUALITY_SOURCES.has(d.flight_imputation_type) ? 1 : 0) +
+      (DIRECT_QUALITY_SOURCES.has(d.skin_imputation_type) ? 8 : 0) +
+      (DIRECT_QUALITY_SOURCES.has(d.body_imputation_type) ? 1 : 0);
+    const quality = document.createElement('p');
+    quality.className = 'species-quality';
+    const score = document.createElement('strong');
+    score.textContent = `Data quality: ${directCount}/10 direct`;
+    const qualityLink = document.createElement('a');
+    qualityLink.href =
+      `${window.AVOTREX_QUALITY_URL || 'species_quality.html'}?species=${encodeURIComponent(d.species)}`;
+    qualityLink.textContent = 'View details →';
+    quality.append(score, qualityLink);
+    item.appendChild(quality);
     const links = window.AVOTREX_SPECIES_LINKS;
     if (Array.isArray(links) && links.length) {
       const p = document.createElement('p');
