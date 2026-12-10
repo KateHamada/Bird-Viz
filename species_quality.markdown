@@ -19,7 +19,8 @@ window.AVOTREX_TAXONOMY_URL = "{{ '/data/Avotrex_taxonomy_v1.csv' | relative_url
 <p id="species-message" aria-live="polite"></p>
 
 <div id="species-header" data-compact></div>
-<a href="{{ '/species_tree.html' | relative_url }}">See taxonomic tree →</a>
+<a data-species-link="{{ '/species_tree.html' | relative_url }}"
+   href="{{ '/species_tree.html' | relative_url }}">See taxonomic tree →</a>
 <div id="species-quality"></div>
 
 <script src="{{ '/graphs/common.js' | relative_url }}"></script>

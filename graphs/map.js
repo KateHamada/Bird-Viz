@@ -340,12 +340,19 @@ function showDetails() {
     qualityLink.href =
       `${window.AVOTREX_QUALITY_URL || 'species_quality.html'}?species=${encodeURIComponent(d.species)}`;
     qualityLink.textContent = 'View details →';
-    quality.append(score, qualityLink);
+    const treeLink = document.createElement('a');
+    treeLink.href =
+      `${window.AVOTREX_TREE_URL || 'species_tree.html'}?species=${encodeURIComponent(d.species)}`;
+    treeLink.textContent = 'Family tree →';
+    const links = document.createElement('span');
+    links.className = 'species-quality-links';
+    links.append(qualityLink, treeLink);
+    quality.append(score, links);
     item.appendChild(quality);
-    const links = window.AVOTREX_SPECIES_LINKS;
-    if (Array.isArray(links) && links.length) {
+    const extraLinks = window.AVOTREX_SPECIES_LINKS;
+    if (Array.isArray(extraLinks) && extraLinks.length) {
       const p = document.createElement('p');
-      links.forEach((l, i) => {
+      extraLinks.forEach((l, i) => {
         if (i) p.append(' · ');
         const a = document.createElement('a');
         a.href = l.url + '?species=' + encodeURIComponent(d.species);
