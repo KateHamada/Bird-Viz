@@ -1,0 +1,62 @@
+key,peak_tier,peak_cite,population_estimate,count_year
+Melamprosops_phaeosoma,critical,Only 3 birds known by 1997 (Wikipedia 2026); last wild sighting 2003; last bird died in captivity 2004 (Wikipedia/USFWS),3,1997
+Oreomystis_bairdi,common,"Baseline tier is an assumed pre-1990s prior (no census); recent counts: 454 (2018), 45 (2021), 5 (2023), 0 wild (2025)",,
+Paroreomyza_montana,common,"Judge et al. 2021 (J Field Ornithol): 99,060 (88,502-106,954), 2017",99060,2017
+Paroreomyza_flammea,rare,"AVOTREX body_mass 13.09 g (size prior, not a census)",,
+Paroreomyza_maculata,critical,"AVONET body_mass 11.3 g (size prior, not a census)",,
+Paroreomyza_montana_montana,critical,AVONET lumps this subspecies with extant P. montana (Maui),,
+Psittirostra_psittacea,common,"AVONET body_mass 28.6 g (size prior, not a census)",,
+Himatione_sanguinea,abundant,"IUCN LC; >1.5 million (Hawaiʻi ~1.08M in 1986; E. Maui 228k in 2017; Kauaʻi ~98k). Earlier ""95,511"" was a Kauaʻi-only figure",1500000,2017
+Himatione_fraithii,rare,"AVOTREX body_mass 13.67 g (size prior, not a census)",,
+Chlorodrepanis_virens,rare,USFWS 5-yr review (2021): several thousand (order of magnitude),,
+Chlorodrepanis_stejnegeri,rare,DLNR: several hundred to low thousands (order of magnitude),,
+Chlorodrepanis_flava,rare,USFWS 5-yr review (2021): several thousand (order of magnitude),,
+Viridonia_sagittirostris,rare,"AVOTREX body_mass 13.35 g (size prior, not a census)",,
+Loxops_caeruleirostris,common,DLNR 2022-04-14: 638 wild (2021); range reduced 63%,638,2021
+Loxops_coccineus,rare,USFWS 5-yr review (2021): several thousand (order of magnitude),,
+Loxops_ochraceus,critical,"AVONET body_mass 10.5 g (size prior, not a census)",,
+Loxops_wolstenholmei,critical,"AVOTREX body_mass 11 g (size prior, not a census)",,
+Loxops_mana,rare,"DLNR 2022-04-14: 500-1,500 (2021); range reduced 68%",,2021
+Loxioides_bailleui,common,"Hunt et al. 2025 (Avian Conserv. Ecol. 20:10): 666 (2024); 1,614 (1975); 4,396 (1998)",666,2024
+Loxioides_kikuchi,common,"AVOTREX body_mass 39.25 g (size prior, not a census)",,
+Aidemedia_chascax,common,"AVOTREX body_mass 32.14 g (size prior, not a census)",,
+Aidemedia_lutetiae,common,"AVOTREX body_mass 30.09 g (size prior, not a census)",,
+Aidemedia_zanclops,rare,"AVOTREX body_mass 29.52 g (size prior, not a census)",,
+Chloridops_kona,rare,"AVOTREX body_mass 60.62 g (size prior, not a census)",,
+Chloridops_regiskongi,rare,"AVOTREX body_mass 59.76 g (size prior, not a census)",,
+Chloridops_wahi,rare,"AVOTREX body_mass 49.32 g (size prior, not a census)",,
+Chloridops_sp_Kauai,rare,"AVOTREX body_mass 54.42 g (size prior, not a census)",,
+Chloridops_sp_Maui,rare,"AVOTREX body_mass 43.22 g (size prior, not a census)",,
+Akialoa_ellisiana,rare,AVOTREX body_mass 29.5 g; beak 59.4 mm,,
+Akialoa_lanaiensis,rare,AVOTREX body_mass 27.5 g,,
+Akialoa_obscura,rare,AVOTREX body_mass 25.31 g,,
+Akialoa_stejnegeri,rare,AVOTREX body_mass 35.01 g,,
+Akialoa_upupirostris,rare,AVOTREX body_mass 18.7 g (keyed as Hemignathus_upupirostris),,
+Hemignathus_affinis,critical,"AVONET body_mass 24.9 g (size prior, not a census)",,
+Hemignathus_hanapepe,critical,"AVONET body_mass 24.9 g (size prior, not a census)",,
+Hemignathus_lucidus,common,"AVOTREX body_mass 26.95 g (size prior, not a census)",,
+Hemignathus_vorpalis,common,"AVOTREX body_mass 55.22 g (size prior, not a census)",,
+Hemignathus_wilsoni,common,"USFWS 5-yr review (2021): ~2,000+ (order of magnitude)",,
+Drepanis_funerea,common,"AVOTREX body_mass 32.93 g (size prior, not a census)",,
+Drepanis_pacifica,common,"AVOTREX body_mass 29.09 g (size prior, not a census)",,
+Drepanis_coccinea,abundant,"Paxton et al. 2013 (USGS OFR 2013-1150): ~605,000 (2011-2012); declining",605000,2013
+Pseudonestor_xanthophrys,critical,Judge et al.: 157 (44–312) in 2017; <150 per USFWS/MFBRP 2021; functional extinction in the wild predicted ~2027,150,2021
+Telespiza_cantans,common,USFWS 5-yr review (2021): several thousand (order of magnitude),,
+Telespiza_ultima,common,USFWS 5-yr review (2021): several hundred (order of magnitude),,
+Telespiza_persecutrix,common,"AVOTREX body_mass 27.68 g (size prior, not a census)",,
+Telespiza_ypsilon,common,"AVOTREX body_mass 25.09 g (size prior, not a census)",,
+Telespiza_sp_aff.ypsilon,common,"AVOTREX body_mass 18.46 g (size prior, not a census)",,
+Rhodacanthis_flaviceps,rare,"AVOTREX body_mass 47.44 g (size prior, not a census)",,
+Rhodacanthis_forfex,rare,"AVOTREX body_mass 52.16 g (size prior, not a census)",,
+Rhodacanthis_litotes,rare,"AVOTREX body_mass 46.86 g (size prior, not a census)",,
+Rhodacanthis_palmeri,rare,"AVOTREX body_mass 61.36 g (size prior, not a census)",,
+Dysmorodrepanis_munroi,rare,"AVOTREX body_mass 26.26 g (size prior, not a census)",,
+Ciridops_anna,rare,"AVOTREX body_mass 25.65 g (size prior, not a census)",,
+Ciridops_tenax,rare,"AVOTREX body_mass 18.1 g (size prior, not a census)",,
+Vangulifer_mirandus,rare,"AVOTREX body_mass 27.02 g (size prior, not a census)",,
+Vangulifer_neophasis,rare,"AVOTREX body_mass 29.52 g (size prior, not a census)",,
+Xestospiza_conica,rare,"AVOTREX body_mass 25.97 g (size prior, not a census)",,
+Xestospiza_fastiglialis,rare,"AVOTREX body_mass 23.56 g (size prior, not a census)",,
+Palmeria_dolei,common,"Judge et al. 2021 (J Field Ornithol): 1,768 (1,193-2,411), 2017; down 78% since 1980",1768,2017
+Magumma_parva,critical,DLNR 2022-04-14: <500 (2021),,2021
+Orthiospiza_howarthi,rare,No population data; the tier is an assumption. Measurements are AVOTREX values imputed from skeletal remains,,

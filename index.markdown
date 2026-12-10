@@ -96,3 +96,4 @@ Each circle marks a recorded latitude and longitude; circles with multiple speci
 <script>window.AVOTREX_TREE_URL = "{{ '/species_tree.html' | relative_url }}";</script>
 <script src="{{ '/graphs/common.js' | relative_url }}"></script>
 <script src="{{ '/graphs/map.js' | relative_url }}"></script>
+<script src="{{ '/graphs/honeycreeper_link.js' | relative_url }}"></script>

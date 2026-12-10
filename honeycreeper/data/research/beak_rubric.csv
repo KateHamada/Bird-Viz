@@ -1,0 +1,7 @@
+beak_kind,definition,curve_deg_range,example_species,source
+conical,"Short, deep, thick-based bill with a straight upper edge; a seed cracker.",0-0,Loxioides_bailleui;Telespiza_cantans,PoC draft: range = min-max of the PoC codes
+straight,"Slender, pointed bill with an almost straight upper edge; an insect gleaner.",6-6,Oreomystis_bairdi;Loxops_coccineus,PoC draft: range = min-max of the PoC codes
+pincer,Short bill whose two halves close like pincers rather than like a cone or a hook.,18-18,Dysmorodrepanis_munroi,PoC draft: range = min-max of the PoC codes
+hooked,"Stout bill whose upper half bends over the lower at the tip, as in a parrot.",20-22,Pseudonestor_xanthophrys;Psittirostra_psittacea,PoC draft: range = min-max of the PoC codes
+decurved,"Slender bill bending gently downward along its whole length; clearly curved, not a sickle.",26-34,Himatione_sanguinea;Palmeria_dolei,PoC draft: range = min-max of the PoC codes
+sickle,"Long bill with a strong, steady downward curve like a sickle blade.",42-88,Drepanis_coccinea;Akialoa_stejnegeri,PoC draft: range = min-max of the PoC codes
